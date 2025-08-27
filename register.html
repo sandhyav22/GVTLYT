@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <style>
+  
+
+.form-container {
+  max-width: 900px;
+  margin: auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.step {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  border-bottom: 3px solid #ddd;
+  color: #666;
+}
+
+.step.active {
+  font-weight: bold;
+  border-color: #007bff;
+  color: #007bff;
+}
+
+.form-step {
+  display: none;
+}
+.form-step.active {
+  display: block;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+input, select, textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+textarea {
+  height: 80px;
+}
+
+button {
+  background: #007bff;
+  color: #fff;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  
+}
+button:hover {
+  background: #0056b3;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;  
+  gap: 10px;                  
+  margin-top: 20px;
+}
+span{
+    color: red;
+}
+.status-message {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 5px;
+  display: none; /* hidden by default */
+  font-size: 16px;
+}
+
+.status-message.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.status-message.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+    </style>
+</head>
+<body>
+      <header class="top-header">
+  
+    <div class="left">
+      <span><i class="fas fa-phone"></i> +91 1800-123-4567</span>
+      <span><i class="fas fa-envelope"></i> support@govschemes.gov</span>
+    </div>
+
+  
+    <div class="right">
+      <a href="#"><i class="fas fa-globe"></i> English<i class="fas fa-caret-down"></i> </a>
+      <a href="#"><i class="fas fa-universal-access"></i> Accessibility</a>
+      <a href="contact.html"><i class="fas fa-address-card"></i> Contact Us</a>
+    </div>
+  </header>
+
+  <nav class="navbar">
+    
+    <div class="left">
+      <i class="fas fa-landmark"></i>
+      Gov Schemes Portal<br> Ministry of Citizen Welfare
+    </div>
+
+    <div class="center">
+      <a href="index.html"  class="nav-link">Home</a>
+      <a href="scheme.html" class="nav-link">Schemes</a>
+      <a href="register.html" class="nav-link">Register Application</a>
+      
+    </div>
+
+    <div class="right">
+      <a href="#"><i class="fas fa-search"></i></a>
+      <a href="#"><i class="fas fa-calendar-day"></i></a>
+      <a href="#"><i class="fas fa-bell"></i><span class="badge">3</span></a>
+    </div>
+     <div class="profile">
+    <img src="image/profile.jpeg" alt="Profile">
+  </div>
+
+  </nav>
+<div class="form-container">
+  <h2>Create an account to apply for government schemes and subsidies</h2>
+
+  <!-- Stepper -->
+  <div class="stepper">
+    <div class="step active" id="step-1-tab">1 Personal Details</div>
+    <div class="step" id="step-2-tab">2 Identity Verification</div>
+    <div class="step" id="step-3-tab">3 Confirmation</div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progressbar">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <form id="multiStepForm">
+    <!-- STEP 1 -->
+    <div class="form-step active" id="step-1">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fullname">Full Name <span>*</span></label>
+          <input type="text" id="fullname" required>
+        </div>
+        <div class="form-group">
+          <label for="dob">Date of Birth <span>*</span></label>
+          <input type="date" id="dob" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="gender">Gender <span>*</span></label>
+          <select id="gender" required>
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mobile">Mobile Number <span>*</span></label>
+          <input type="text" id="mobile" placeholder="10-digit number" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email Address <span>*</span></label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+          <label for="category">Category <span>*</span></label>
+          <select id="category" required>
+            <option value="">Select</option>
+            <option>General</option>
+            <option>OBC</option>
+            <option>SC</option>
+            <option>ST</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="address">Address <span>*</span></label>
+        <textarea id="address" required></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="state">State <span>*</span></label>
+          <select id="state" required>
+            <option value="">Select</option>
+            <option>Tamil Nadu</option>
+            <option>Kerala</option>
+            <option>Karnataka</option>
+            <option>Andhra Pradesh</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pincode">PIN Code <span>*</span></label>
+          <input type="text" id="pincode" required>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" onclick="nextStep(2)">Next: Identity Verification</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="form-step" id="step-2">
+      <h3>Identity Verification</h3>
+      <div class="form-group">
+        <label for="aadhaar">Aadhaar Number <span>*</span></label>
+        <input type="text" id="aadhaar" placeholder="12-digit Aadhaar" required>
+      </div>
+      <div class="form-group">
+        <label for="id-proof">Upload ID Proof</label>
+        <input type="file" id="id-proof">
+      </div>
+      <div class="form-actions">
+        <button type="button" onclick="prevStep(1)">Back</button>
+        <button type="button" onclick="nextStep(3)">Next: Confirmation</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="form-step" id="step-3">
+      <h3>Confirmation</h3>
+      <p>Please review your details before submitting.</p>
+      <div class="form-actions">
+        <button type="button" onclick="prevStep(2)">Back</button>
+         <button type="button" id="submitBtn">Submit Application</button>
+      </div>
+    </div>
+  </form>
+</div>
+<div id="applicationStatus" class="status-message"></div>
+
+
+
+
+
+  <footer>
+  <div class="footer-container">
+    <!-- Column 1: Gov Schemes Portal -->
+    <div class="footer-column">
+      <div class="footer-logo">
+        <a href="index.html">
+        <i class="fas fa-landmark"></i> Gov Schemes Portal
+        </a>
+      </div>
+      <p>Your one-stop platform<br> for government welfare<br> schemes and subsidies.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-column">
+      <a href="index.html">
+      <h3>Quick Links</h3>
+    </a>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">All Schemes</a></li>
+        <li><a href="#">Eligibility Checker</a></li>
+        <li><a href="#">Application Status</a></li>
+        <li><a href="#">News & Updates</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Resources -->
+    <div class="footer-column">
+      <a href="index.html">
+      <h3>Resources</h3>
+      </a>
+      <ul>
+        <li><a href="#">Help & FAQs</a></li>
+        <li><a href="#">Document Guidelines</a></li>
+        <li><a href="#">Application Process</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Contact Us -->
+    <div class="footer-column">
+      <a href="contact.html">
+      <h3>Contact Us</h3>
+      </a>
+      <ul class="contact-info">
+        <li><i class="fas fa-map-marker-alt"></i> 123 Government Avenue, Capital City</li>
+        <li><i class="fas fa-phone-alt"></i> 1800-123-4567</li>
+        <li><i class="fas fa-envelope"></i> help@govschemes.gov</li>
+        <li><i class="fas fa-clock"></i> Mon - Fri: 9:00 AM - 5:00 PM</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Horizontal Line -->
+  <hr>
+
+  <!-- Copyright -->
+  <div class="footer-bottom">
+    &copy; 2025 Government Schemes Portal. All Rights Reserved.<br><br>
+    This is an official government website. All information provided is subject to verification.<br><br><br>
+ 
+  <div class="footer-bottom-links">
+    <a href="#">Accessibility</a>
+    <a href="#">Terms of Use</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Cookie Policy</a>
+    <a href="#">Sitemap</a>
+  </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
